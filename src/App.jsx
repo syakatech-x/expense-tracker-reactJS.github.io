@@ -13,6 +13,7 @@ export default function App() {
     const [transactions, setTransactions] = useState(initialData);
     const [filter, setFilter] = useState({
         searchText: "",
+        typeBy: "ALL",
         categoryBy: "ALL",
         sortBy: "newest"
     });
@@ -81,9 +82,11 @@ export default function App() {
                         onFilter={handleFilterChange}
                     />
                     <FilterBar
+                        typeBy={filter.typeBy}
                         categoryBy={filter.categoryBy}
                         sortBy={filter.sortBy}
                         onFilter={handleFilterChange}
+                        filter={filter}
                     />
                     <TransactionTable
                         filteredTransactions={filteredTransactions}

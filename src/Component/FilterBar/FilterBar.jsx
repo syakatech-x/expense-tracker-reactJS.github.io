@@ -1,14 +1,13 @@
 import { categories } from "../TransactionContext/TransactionContext.jsx";
 
-export default function FilterBar({ categoryBy, sortBy, onFilter }) {
-    let categoryTypeIncome = categories["INCOME"].map(c => {
-        return (
-            <option key={c.value} value={c.value}>
-                {c.label}
-            </option>
-        );
-    });
-    let categoryTypeExpense = categories["EXPENSE"].map(c => {
+export default function FilterBar({
+    typeBy,
+    categoryBy,
+    sortBy,
+    onFilter,
+    filter
+}) {
+    const currentCategory = categories[filter.typeBy].map(c => {
         return (
             <option key={c.value} value={c.value}>
                 {c.label}
@@ -16,16 +15,31 @@ export default function FilterBar({ categoryBy, sortBy, onFilter }) {
         );
     });
 
+    function handleTypeChange(e) {
+      onFilter({
+        typeBy: e.target.value,
+        categoryBy: "ALL",
+      })
+    }
+
     return (
         <div className="filter-bar">
+            <select
+                name="type"
+                value={typeBy}
+                onChange={handleTypeChange}
+            >
+                <option value="ALL">All</option>
+                <option value="INCOME">Income</option>
+                <option value="EXPENSE">Expense</option>
+            </select>
             <select
                 name="category"
                 value={categoryBy}
                 onChange={e => onFilter({ categoryBy: e.target.value })}
             >
                 <option value="ALL">All</option>
-                {categoryTypeIncome}
-                {categoryTypeExpense}
+                {currentCategory}
             </select>
             <select
                 name="sort"

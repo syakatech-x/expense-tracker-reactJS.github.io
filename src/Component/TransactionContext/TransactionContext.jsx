@@ -1,3 +1,14 @@
+function transactionsReducer(transactions, action) {
+    switch (action.type) {
+        case "": {
+            return;
+        }
+        default: {
+            throw Error(`Unknown action: ${action.type}`);
+        }
+    }
+}
+
 // INITIAL DATA
 export const initialData = [
     {
@@ -36,6 +47,22 @@ export const initialData = [
 
 // DATA CATEGORIES
 export const categories = {
+    ALL: [
+        { value: "SALARY", label: "Salary" },
+        { value: "FREELANCE", label: "Freelance" },
+        { value: "BUSINESS", label: "Business" },
+        { value: "INVESTMENT", label: "Investment" },
+        { value: "BONUS", label: "Bonus" },
+        { value: "GIFT", label: "Gift" },
+        { value: "FOOD", label: "Food" },
+        { value: "TRANSPORT", label: "Transport" },
+        { value: "SHOPPING", label: "Shopping" },
+        { value: "HEALTH", label: "Health" },
+        { value: "EDUCATION", label: "Education" },
+        { value: "ENTERTAINMENT", label: "Entertainment" },
+        { value: "BILLS", label: "Bills" },
+        { value: "OTHER", label: "Other" }
+    ],
     INCOME: [
         { value: "SALARY", label: "Salary" },
         { value: "FREELANCE", label: "Freelance" },
@@ -78,7 +105,7 @@ export function calculateSummary(transactions) {
 }
 
 export function filterTransactions(transactions, filter) {
-    const { searchText, categoryBy, sortBy } = filter;
+    const { searchText, typeBy, categoryBy, sortBy } = filter;
 
     let filteredTransactions = transactions.filter(t => {
         const cleanSearch = searchText.trim().toLowerCase();
@@ -86,11 +113,13 @@ export function filterTransactions(transactions, filter) {
             cleanSearch === ""
                 ? true
                 : t.title.toLowerCase().includes(cleanSearch);
+        const matchesType =
+            typeBy === "ALL" || t.type.toLowerCase() === typeBy.toLowerCase();
         const matchesCategory =
             categoryBy === "ALL" ||
             t.category.toLowerCase() === categoryBy.toLowerCase();
 
-        return matchesSearch && matchesCategory;
+        return matchesSearch && matchesType && matchesCategory;
     });
 
     filteredTransactions = [...filteredTransactions].sort((a, b) => {
