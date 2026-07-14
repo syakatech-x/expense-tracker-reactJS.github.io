@@ -1,7 +1,52 @@
-function transactionsReducer(transactions, action) {
+export function transactionsReducer(state, action) {
     switch (action.type) {
-        case "": {
-            return;
+        case "SET_FILTER": {
+            return setFilter(state, action.payload);
+        }
+        case "OPEN_ADD_MODAL": {
+            return {
+                ...state,
+                modal: {
+                    isOpen: true,
+                    mode: "add",
+                    transaction: null
+                }
+            };
+        }
+        case "OPEN_EDIT_MODAL": {
+            return {
+                ...state,
+                modal: {
+                    isOpen: true,
+                    mode: "edit",
+                    transaction: action.transaction
+                }
+            };
+        }
+        case "CLOSE_MODAL": {
+            return {
+                ...state,
+                modal: {
+                    isOpen: false,
+                    mode: "",
+                    transaction: null
+                }
+            };
+        }
+        case "SAVE_TRANSACTION": {
+            if (state.modal.mode === "add") {
+                return addTransaction(state, action.transaction);
+            } else {
+                return editTransaction(state, action.transaction);
+            }
+        }
+        case "DELETE_TRANSACTION": {
+            return {
+                ...state,
+                transactions: state.transactions.filter(
+                    tx => tx.id !== action.transactionId
+                )
+            };
         }
         default: {
             throw Error(`Unknown action: ${action.type}`);
@@ -9,41 +54,97 @@ function transactionsReducer(transactions, action) {
     }
 }
 
-// INITIAL DATA
-export const initialData = [
-    {
-        id: 1,
-        type: "INCOME",
-        title: "Gaji Kerja.",
-        amount: 3000000,
-        category: "SALARY",
-        date: "2026-06-26"
-    },
-    {
-        id: 2,
-        type: "EXPENSE",
-        title: "kuota 2gb/hari selama seminggu.",
-        amount: 25000,
-        category: "INTERNET",
-        date: "2026-06-26"
-    },
-    {
-        id: 3,
-        type: "EXPENSE",
-        title: "biaya untuk makan hari ini.",
-        amount: 25000,
-        category: "FOOD",
-        date: "2026-06-26"
-    },
-    {
-        id: 4,
-        type: "EXPENSE",
-        title: "biaya untuk bahan bakar kendaraan.",
-        amount: 20000,
-        category: "TRANSPORT",
-        date: "2026-06-26"
+function setFilter(state, payload) {
+    if (payload.name === "typeBy") {
+        return {
+            ...state,
+            filter: {
+                ...state.filter,
+                [payload.name]: payload.value,
+                categoryBy: "ALL"
+            }
+        };
     }
-];
+
+    return {
+        ...state,
+        filter: {
+            ...state.filter,
+            [payload.name]: payload.value
+        }
+    };
+}
+
+function addTransaction(state, newTransaction) {
+    return {
+        ...state,
+        transactions: [...state.transactions, newTransaction],
+        modal: { isOpen: false, mode: "", transaction: null }
+    };
+}
+
+function editTransaction(state, updatedTransaction) {
+    return {
+        ...state,
+        transactions: state.transactions.map(tx => {
+            if (tx.id === updatedTransaction.id) {
+                return updatedTransaction;
+            } else {
+                return tx;
+            }
+        }),
+        modal: { isOpen: false, mode: "", transaction: null }
+    };
+}
+
+// INITIAL DATA
+export const initialData = {
+    transactions: [
+        {
+            id: 1,
+            type: "INCOME",
+            title: "Gaji Kerja.",
+            amount: 3000000,
+            category: "SALARY",
+            date: "2026-06-26"
+        },
+        {
+            id: 2,
+            type: "EXPENSE",
+            title: "kuota 2gb/hari selama seminggu.",
+            amount: 25000,
+            category: "INTERNET",
+            date: "2026-06-26"
+        },
+        {
+            id: 3,
+            type: "EXPENSE",
+            title: "biaya untuk makan hari ini.",
+            amount: 25000,
+            category: "FOOD",
+            date: "2026-06-26"
+        },
+        {
+            id: 4,
+            type: "EXPENSE",
+            title: "biaya untuk bahan bakar kendaraan.",
+            amount: 20000,
+            category: "TRANSPORT",
+            date: "2026-06-26"
+        }
+    ],
+    filter: {
+        searchText: "",
+        typeBy: "ALL",
+        categoryBy: "ALL",
+        sortBy: "newest"
+    },
+    modal: {
+        isOpen: false,
+        mode: "",
+        transaction: null
+    }
+};
 
 // DATA CATEGORIES
 export const categories = {

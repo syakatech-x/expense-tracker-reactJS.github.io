@@ -1,16 +1,18 @@
-import { formatDate, formatNumber } from "../TransactionContext/TransactionContext.jsx";
+import {
+    formatDate,
+    formatNumber
+} from "../TransactionContext/TransactionContext.jsx";
 
-export default function TransactionTable({ filteredTransactions, onEdit, onDelete }) {
+export default function TransactionTable({ filteredTransactions, dispatch }) {
     const transactionRows = !filteredTransactions.length ? (
-        <p style={{ backgroundColor: "blue" }}>Tidak ada hasil</p>
+        <td colSpan={6}>Tidak ada hasil</td>
     ) : (
         filteredTransactions.map(t => {
             return (
                 <TransactionRow
                     key={t.id}
                     transaction={t}
-                    onEdit={onEdit}
-                    onDelete={onDelete}
+                    dispatch={dispatch}
                 />
             );
         })
@@ -39,13 +41,31 @@ function TableHeader() {
     );
 }
 
-function TransactionRow({ transaction, onEdit, onDelete }) {
+function TransactionRow({ transaction, dispatch }) {
     const { title, amount, type, category, date } = transaction;
 
     const actionButtons = (
         <>
-            <button onClick={() => onEdit(transaction)}>✏️</button>
-            <button onClick={() => onDelete(transaction.id)}>🗑️</button>
+            <button
+                onClick={() =>
+                    dispatch({
+                        type: "OPEN_EDIT_MODAL",
+                        transaction: transaction
+                    })
+                }
+            >
+                ✏️
+            </button>
+            <button
+                onClick={() =>
+                    dispatch({
+                        type: "DELETE_TRANSACTION",
+                        transactionId: transaction.id
+                    })
+                }
+            >
+                🗑️
+            </button>
         </>
     );
 

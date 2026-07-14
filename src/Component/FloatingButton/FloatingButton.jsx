@@ -1,3 +1,5 @@
-export default function FloatingButton({ onClick }) {
-    return <button onClick={onClick}>+</button>;
+export default function FloatingButton({ dispatch }) {
+    return (
+        <button onClick={() => dispatch({ type: "OPEN_ADD_MODAL" })}>+</button>
+    );
 }

@@ -1,7 +1,10 @@
-import { useState, useEffect } from 'react';
-import { getTodayDate, categories } from "../TransactionContext/TransactionContext.jsx";
+import { useState, useEffect } from "react";
+import {
+    getTodayDate,
+    categories
+} from "../TransactionContext/TransactionContext.jsx";
 
-export default function TransactionModal({ modal, onSave, onClose }) {
+export default function TransactionModal({ modal, dispatch, nextIdRef }) {
     const emptyTransaction = {
         title: "",
         amount: "",
@@ -14,12 +17,12 @@ export default function TransactionModal({ modal, onSave, onClose }) {
         <>
             <div className="modalOverlay">
                 <div className="modalContainer">
-                    <HeaderForm modal={modal} onClose={onClose} />
+                    <HeaderForm modal={modal} dispatch={dispatch} />
                     <TransactionForm
                         modal={modal}
-                        onSave={onSave}
-                        onClose={onClose}
+                        dispatch={dispatch}
                         emptyTransaction={emptyTransaction}
+                        nextIdRef={nextIdRef}
                     />
                 </div>
             </div>
@@ -27,18 +30,20 @@ export default function TransactionModal({ modal, onSave, onClose }) {
     );
 }
 
-function HeaderForm({ modal, onClose }) {
+function HeaderForm({ modal, dispatch }) {
     return (
         <>
             <header className="headerForm">
-                <button onClick={onClose}>Close</button>
+                <button onClick={() => dispatch({ type: "CLOSE_MODAL" })}>
+                    Close
+                </button>
                 <h2>{modal.mode} Transaction</h2>
             </header>
         </>
     );
 }
 
-function TransactionForm({ modal, onSave, onClose, emptyTransaction }) {
+function TransactionForm({ modal, dispatch, emptyTransaction, nextIdRef }) {
     const [form, setForm] = useState(emptyTransaction);
     const initialForm = modal.transaction ?? emptyTransaction;
     const currentCategory = categories[form.type];
@@ -50,6 +55,11 @@ function TransactionForm({ modal, onSave, onClose, emptyTransaction }) {
     function handleFormChange(e) {
         const { name, value } = e.target;
         let newValue = value;
+
+        if (name === "type") {
+            setForm(prev => ({ ...prev, [name]: newValue, category: "OTHER" }));
+            return;
+        }
 
         if (name === "amount" && !value) {
             newValue = "";
@@ -72,7 +82,13 @@ function TransactionForm({ modal, onSave, onClose, emptyTransaction }) {
         if (form.amount < 1000) return alert(messages.amount);
         if (!form.date) return alert(messages.date);
 
-        onSave(form);
+        dispatch({
+            type: "SAVE_TRANSACTION",
+            transaction: {
+                ...form,
+                id: modal.mode === "add" ? nextIdRef.current++ : form.id
+            }
+        });
     }
 
     return (
@@ -147,22 +163,20 @@ function TransactionForm({ modal, onSave, onClose, emptyTransaction }) {
                     max={getTodayDate()}
                 />
             </div>
-            <FormActions
-                modal={modal}
-                form={form}
-                onSave={onSave}
-                onClose={onClose}
-            />
+            <FormActions modal={modal} dispatch={dispatch} />
         </form>
     );
 }
 
-function FormActions({ modal, form, onClose, onSave }) {
-    const submitButtonText = modal.mode === "Add" ? "Add" : "Save";
+function FormActions({ modal, dispatch }) {
+    const submitButtonText = modal.mode === "add" ? "Add" : "Save";
 
     return (
         <div className="FormActions">
-            <button type="button" onClick={onClose}>
+            <button
+                type="button"
+                onClick={() => dispatch({ type: "CLOSE_MODAL" })}
+            >
                 Cancel
             </button>
             <button type="submit">{submitButtonText}</button>

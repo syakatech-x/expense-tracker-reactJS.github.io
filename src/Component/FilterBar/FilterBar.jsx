@@ -1,12 +1,6 @@
 import { categories } from "../TransactionContext/TransactionContext.jsx";
 
-export default function FilterBar({
-    typeBy,
-    categoryBy,
-    sortBy,
-    onFilter,
-    filter
-}) {
+export default function FilterBar({ dispatch, filter }) {
     const currentCategory = categories[filter.typeBy].map(c => {
         return (
             <option key={c.value} value={c.value}>
@@ -15,19 +9,20 @@ export default function FilterBar({
         );
     });
 
-    function handleTypeChange(e) {
-      onFilter({
-        typeBy: e.target.value,
-        categoryBy: "ALL",
-      })
-    }
-
     return (
         <div className="filter-bar">
             <select
                 name="type"
-                value={typeBy}
-                onChange={handleTypeChange}
+                value={filter.typeBy}
+                onChange={e =>
+                    dispatch({
+                        type: "SET_FILTER",
+                        payload: {
+                            name: "typeBy",
+                            value: e.target.value
+                        }
+                    })
+                }
             >
                 <option value="ALL">All</option>
                 <option value="INCOME">Income</option>
@@ -35,16 +30,32 @@ export default function FilterBar({
             </select>
             <select
                 name="category"
-                value={categoryBy}
-                onChange={e => onFilter({ categoryBy: e.target.value })}
+                value={filter.categoryBy}
+                onChange={e =>
+                    dispatch({
+                        type: "SET_FILTER",
+                        payload: {
+                            name: "categoryBy",
+                            value: e.target.value
+                        }
+                    })
+                }
             >
                 <option value="ALL">All</option>
                 {currentCategory}
             </select>
             <select
                 name="sort"
-                value={sortBy}
-                onChange={e => onFilter({ sortBy: e.target.value })}
+                value={filter.sortBy}
+                onChange={e =>
+                    dispatch({
+                        type: "SET_FILTER",
+                        payload: {
+                            name: "sortBy",
+                            value: e.target.value
+                        }
+                    })
+                }
             >
                 <option value="newest">terbaru</option>
                 <option value="oldest">terlama</option>
