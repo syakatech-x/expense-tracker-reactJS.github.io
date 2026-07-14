@@ -4,7 +4,7 @@ export default function SearchBar({ searchText, onFilter }) {
             type="text"
             value={searchText}
             onChange={e => onFilter({ searchText: e.target.value })}
-            placeholder="Masukkan text disini..."
+            placeholder="Masukkan judul transaksi disini..."
         />
     );
 }
