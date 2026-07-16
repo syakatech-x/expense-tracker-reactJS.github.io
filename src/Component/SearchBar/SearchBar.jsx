@@ -1,4 +1,12 @@
-export default function SearchBar({ searchText, dispatch }) {
+import {
+    useStateContext,
+    useStateDispatchContext
+} from "../TransactionContext/TransactionContext.jsx";
+
+export default function SearchBar() {
+    const searchText = useStateContext().filter.searchText;
+    const dispatch = useStateDispatchContext();
+
     return (
         <input
             type="text"

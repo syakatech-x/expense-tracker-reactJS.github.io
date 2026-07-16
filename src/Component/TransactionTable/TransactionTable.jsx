@@ -1,20 +1,15 @@
 import {
     formatDate,
-    formatNumber
+    formatNumber,
+    useStateDispatchContext
 } from "../TransactionContext/TransactionContext.jsx";
 
-export default function TransactionTable({ filteredTransactions, dispatch }) {
+export default function TransactionTable({ filteredTransactions }) {
     const transactionRows = !filteredTransactions.length ? (
         <td colSpan={6}>Tidak ada hasil</td>
     ) : (
         filteredTransactions.map(t => {
-            return (
-                <TransactionRow
-                    key={t.id}
-                    transaction={t}
-                    dispatch={dispatch}
-                />
-            );
+            return <TransactionRow key={t.id} transaction={t} />;
         })
     );
 
@@ -41,8 +36,9 @@ function TableHeader() {
     );
 }
 
-function TransactionRow({ transaction, dispatch }) {
+function TransactionRow({ transaction }) {
     const { title, amount, type, category, date } = transaction;
+    const dispatch = useStateDispatchContext();
 
     const actionButtons = (
         <>

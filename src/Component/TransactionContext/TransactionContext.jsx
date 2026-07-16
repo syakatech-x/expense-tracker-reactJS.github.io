@@ -1,3 +1,16 @@
+import { createContext, useContext  } from 'react';
+
+export const StateContext = createContext(null);
+export const StateDispatchContext = createContext(null);
+
+export function useStateContext() {
+  return useContext(StateContext)
+}
+
+export function useStateDispatchContext() {
+  return useContext(StateDispatchContext)
+}
+
 export function transactionsReducer(state, action) {
     switch (action.type) {
         case "SET_FILTER": {

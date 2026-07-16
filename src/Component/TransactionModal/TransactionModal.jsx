@@ -1,10 +1,12 @@
 import { useState, useEffect } from "react";
 import {
     getTodayDate,
-    categories
+    categories,
+    useStateContext,
+    useStateDispatchContext
 } from "../TransactionContext/TransactionContext.jsx";
 
-export default function TransactionModal({ modal, dispatch, nextIdRef }) {
+export default function TransactionModal({ nextIdRef }) {
     const emptyTransaction = {
         title: "",
         amount: "",
@@ -17,10 +19,8 @@ export default function TransactionModal({ modal, dispatch, nextIdRef }) {
         <>
             <div className="modalOverlay">
                 <div className="modalContainer">
-                    <HeaderForm modal={modal} dispatch={dispatch} />
+                    <HeaderForm />
                     <TransactionForm
-                        modal={modal}
-                        dispatch={dispatch}
                         emptyTransaction={emptyTransaction}
                         nextIdRef={nextIdRef}
                     />
@@ -30,7 +30,10 @@ export default function TransactionModal({ modal, dispatch, nextIdRef }) {
     );
 }
 
-function HeaderForm({ modal, dispatch }) {
+function HeaderForm() {
+    const modal = useStateContext().modal;
+    const dispatch = useStateDispatchContext();
+
     return (
         <>
             <header className="headerForm">
@@ -43,7 +46,9 @@ function HeaderForm({ modal, dispatch }) {
     );
 }
 
-function TransactionForm({ modal, dispatch, emptyTransaction, nextIdRef }) {
+function TransactionForm({ emptyTransaction, nextIdRef }) {
+    const modal = useStateContext().modal;
+    const dispatch = useStateDispatchContext();
     const [form, setForm] = useState(emptyTransaction);
     const initialForm = modal.transaction ?? emptyTransaction;
     const currentCategory = categories[form.type];
@@ -163,12 +168,14 @@ function TransactionForm({ modal, dispatch, emptyTransaction, nextIdRef }) {
                     max={getTodayDate()}
                 />
             </div>
-            <FormActions modal={modal} dispatch={dispatch} />
+            <FormActions />
         </form>
     );
 }
 
-function FormActions({ modal, dispatch }) {
+function FormActions() {
+    const modal = useStateContext().modal;
+    const dispatch = useStateDispatchContext();
     const submitButtonText = modal.mode === "add" ? "Add" : "Save";
 
     return (

@@ -1,6 +1,13 @@
-import { categories } from "../TransactionContext/TransactionContext.jsx";
+import {
+    useStateContext,
+    useStateDispatchContext,
+    categories
+} from "../TransactionContext/TransactionContext.jsx";
 
-export default function FilterBar({ dispatch, filter }) {
+export default function FilterBar() {
+    const filter = useStateContext().filter;
+    const dispatch = useStateDispatchContext();
+  
     const currentCategory = categories[filter.typeBy].map(c => {
         return (
             <option key={c.value} value={c.value}>

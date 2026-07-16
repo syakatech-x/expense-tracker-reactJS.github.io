@@ -10,7 +10,9 @@ import {
     filterTransactions,
     calculateSummary,
     transactionsReducer,
-    initialData
+    initialData,
+    StateContext,
+    StateDispatchContext
 } from "./Component/TransactionContext/TransactionContext.jsx";
 import "./App.css";
 
@@ -27,37 +29,30 @@ export default function App() {
 
     return (
         <>
-            <div className="app">
-                <main className="container">
-                    <Header />
-                    <Summary
-                        totalIncome={totalIncome}
-                        totalExpense={totalExpense}
-                        balance={balance}
-                        totalTransactions={totalTransactions}
-                    />
-                    <SearchBar
-                        searchText={state.filter.searchText}
-                        dispatch={dispatch}
-                    />
-                    <FilterBar
-                        dispatch={dispatch}
-                        filter={state.filter}
-                    />
-                    <TransactionTable
-                        filteredTransactions={filteredTransactions}
-                        dispatch={dispatch}
-                    />
-                    <FloatingButton dispatch={dispatch} />
-                    {state.modal.isOpen && (
-                        <TransactionModal
-                            dispatch={dispatch}
-                            modal={state.modal}
-                            nextIdRef={nextIdRef}
-                        />
-                    )}
-                </main>
-            </div>
+            <StateContext value={state}>
+                <StateDispatchContext value={dispatch}>
+                    <div className="app">
+                        <main className="container">
+                            <Header />
+                            <Summary
+                                totalIncome={totalIncome}
+                                totalExpense={totalExpense}
+                                balance={balance}
+                                totalTransactions={totalTransactions}
+                            />
+                            <SearchBar />
+                            <FilterBar />
+                            <TransactionTable
+                                filteredTransactions={filteredTransactions}
+                            />
+                            <FloatingButton />
+                            {state.modal.isOpen && (
+                                <TransactionModal nextIdRef={nextIdRef} />
+                            )}
+                        </main>
+                    </div>
+                </StateDispatchContext>
+            </StateContext>
         </>
     );
 }
