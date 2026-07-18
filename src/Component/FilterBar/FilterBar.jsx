@@ -3,6 +3,7 @@ import {
     useStateDispatchContext,
     categories
 } from "../TransactionContext/TransactionContext.jsx";
+import "./FilterBar.css";
 
 export default function FilterBar() {
     const filter = useStateContext().filter;
@@ -17,7 +18,7 @@ export default function FilterBar() {
     });
 
     return (
-        <div className="filter-bar">
+        <div className="filterBar">
             <select
                 name="type"
                 value={filter.typeBy}

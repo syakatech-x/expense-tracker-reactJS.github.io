@@ -42,10 +42,10 @@ export default function App() {
                             />
                             <SearchBar />
                             <FilterBar />
+                            <FloatingButton />
                             <TransactionTable
                                 filteredTransactions={filteredTransactions}
                             />
-                            <FloatingButton />
                             {state.modal.isOpen && (
                                 <TransactionModal nextIdRef={nextIdRef} />
                             )}

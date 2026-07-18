@@ -1,22 +1,36 @@
-import { formatNumber } from  "../TransactionContext/TransactionContext.jsx";
+import { formatNumber } from "../TransactionContext/TransactionContext.jsx";
+import "./Summary.css";
 
-export default function Summary({ totalIncome, totalExpense, balance, totalTransactions }) {
+export default function Summary({
+    totalIncome,
+    totalExpense,
+    balance,
+    totalTransactions
+}) {
     const summaryData = [
         {
             text: "Income",
-            data: totalIncome
+            data: totalIncome,
+            dataColor: "lightgreen",
+            emoji: "💰"
         },
         {
             text: "Expense",
-            data: totalExpense
+            data: totalExpense,
+            dataColor: "red",
+            emoji: "💸"
         },
         {
             text: "Balance",
-            data: balance
+            data: balance,
+            dataColor: "blue",
+            emoji: "🏦"
         },
         {
             text: "Total Transaction",
-            data: totalTransactions
+            data: totalTransactions,
+            dataColor: "grey",
+            emoji: "🧾"
         }
     ];
 
@@ -26,19 +40,29 @@ export default function Summary({ totalIncome, totalExpense, balance, totalTrans
                 key={sc.text}
                 text={sc.text}
                 data={sc.data}
+                dataColor={sc.dataColor}
+                emoji={sc.emoji}
                 summaryData={summaryData}
             />
         );
     });
 
-    return <>{summaryCards}</>;
+    return <div className="summaryCards">{summaryCards}</div>;
 }
 
-function SummaryCard({ data, text, summaryData }) {
+function SummaryCard({ data, text, dataColor, emoji, summaryData }) {
     const formatedData =
         text !== summaryData[summaryData.length - 1].text
             ? formatNumber(data)
             : data;
 
-    return <h4>{`${text}: ${formatedData}`}</h4>;
+    return (
+        <div className="card" data-color={dataColor}>
+            <h4>
+                {text}:<br />
+                {formatedData}
+                {emoji}
+            </h4>
+        </div>
+    );
 }

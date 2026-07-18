@@ -3,6 +3,7 @@ import {
     formatNumber,
     useStateDispatchContext
 } from "../TransactionContext/TransactionContext.jsx";
+import "./TransactionTable.css";
 
 export default function TransactionTable({ filteredTransactions }) {
     const transactionRows = !filteredTransactions.length ? (
@@ -14,10 +15,12 @@ export default function TransactionTable({ filteredTransactions }) {
     );
 
     return (
-        <table>
-            <TableHeader />
-            <tbody>{transactionRows}</tbody>
-        </table>
+        <div className="tableWrapper">
+            <table>
+                <TableHeader />
+                <tbody>{transactionRows}</tbody>
+            </table>
+        </div>
     );
 }
 
@@ -41,8 +44,9 @@ function TransactionRow({ transaction }) {
     const dispatch = useStateDispatchContext();
 
     const actionButtons = (
-        <>
+        <div className="actionButtons">
             <button
+                className="editButton"
                 onClick={() =>
                     dispatch({
                         type: "OPEN_EDIT_MODAL",
@@ -53,6 +57,7 @@ function TransactionRow({ transaction }) {
                 ✏️
             </button>
             <button
+                className="deleteButton"
                 onClick={() =>
                     dispatch({
                         type: "DELETE_TRANSACTION",
@@ -62,15 +67,17 @@ function TransactionRow({ transaction }) {
             >
                 🗑️
             </button>
-        </>
+        </div>
     );
 
     return (
         <tr>
             <td>{title}</td>
             <td>{formatNumber(amount)}</td>
-            <td>{type}</td>
-            <td>{category}</td>
+            <td>{type === "INCOME" ? "🟢Income" : "🔴Expense"}</td>
+            <td>
+                {category[0].toUpperCase() + category.slice(1).toLowerCase()}
+            </td>
             <td>{formatDate(date)}</td>
             <td>{actionButtons}</td>
         </tr>

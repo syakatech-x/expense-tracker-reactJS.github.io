@@ -1,0 +1,32 @@
+.floatingButtonArea {
+  width: 675px;
+  margin: 0 auto 25px;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+
+.floatingButton {
+  width: 100%;
+  padding: 10px 0;
+  background-color: #2563eb;
+  color: white;
+  font-size: 24px;
+  font-weight: 700;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25);
+  line-height: 1;
+}
+
+.floatingButton:hover {
+  background-color: #1d4ed8;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px rgba(37, 99, 235, 0.35);
+}
+
+.floatingButton:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+}

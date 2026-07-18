@@ -5,6 +5,7 @@ import {
     useStateContext,
     useStateDispatchContext
 } from "../TransactionContext/TransactionContext.jsx";
+import "./TransactionModal.css";
 
 export default function TransactionModal({ nextIdRef }) {
     const emptyTransaction = {

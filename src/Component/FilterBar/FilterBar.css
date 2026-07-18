@@ -1,0 +1,41 @@
+.filterBar {
+  display: flex;
+  justify-content: center;
+  width: 642.5px;
+  gap: 25px;
+  margin-bottom: 25px;
+}
+
+.filterBar select {
+  flex: 1;
+}
+
+.filterBar select {;
+  padding: 12px 40px 12px 20px; 
+  font-size: 16px;
+  color: #202124;
+  
+  border: 1px solid #dfe1e5;
+  border-radius: 24px; 
+  background-color: white; 
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath fill='%239aa0a6' d='M5 7l5 5 5-5z'/%3E%3C/svg%3E"); 
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  
+  appearance: none; 
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  
+  outline: none;
+  transition: box-shadow 0.2s;
+  cursor: pointer;
+}
+
+.filterBar select:hover {
+  box-shadow: 0 1px 6px rgba(32,33,36,0.28); 
+}
+
+.filterBar select:focus {
+  box-shadow: 0 1px 6px rgba(32,33,36,0.28);
+  border: 1px solid transparent;
+}

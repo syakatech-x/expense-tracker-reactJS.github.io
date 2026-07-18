@@ -1,8 +1,15 @@
 import { useStateDispatchContext } from "../TransactionContext/TransactionContext.jsx";
+import "./FloatingButton.css";
 
 export default function FloatingButton() {
     const dispatch = useStateDispatchContext();
     return (
-        <button onClick={() => dispatch({ type: "OPEN_ADD_MODAL" })}>+</button>
+        <div className="floatingButtonArea">
+            <button 
+              className="floatingButton"
+              onClick={() => dispatch({ type: "OPEN_ADD_MODAL" })}>
+                +
+            </button>
+        </div>
     );
 }
